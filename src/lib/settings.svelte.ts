@@ -24,6 +24,7 @@ export type Quality = (typeof qualityOptions)[number]['id'];
 type Settings = {
 	ascii: boolean;
 	cursor: boolean;
+	noise: boolean;
 	motion: MotionPreference;
 	quality: Quality;
 	volume: number;
@@ -38,6 +39,7 @@ const hasOption = (options: readonly { id: string }[], value: unknown) =>
 export const settings = $state<Settings>({
 	ascii: true,
 	cursor: true,
+	noise: true,
 	motion: 'system',
 	quality: 'high',
 	volume: 0.5
@@ -62,6 +64,7 @@ export function initializeSettings(): void {
 
 		if (typeof stored.ascii === 'boolean') settings.ascii = stored.ascii;
 		if (typeof stored.cursor === 'boolean') settings.cursor = stored.cursor;
+		if (typeof stored.noise === 'boolean') settings.noise = stored.noise;
 		if (hasOption(motionOptions, stored.motion)) settings.motion = stored.motion;
 		if (hasOption(qualityOptions, stored.quality)) settings.quality = stored.quality;
 		if (typeof stored.volume === 'number')

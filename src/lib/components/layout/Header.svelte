@@ -353,6 +353,19 @@
 					/>
 				</div>
 			</div>
+			<div class="header__setting">
+				<div>
+					<p class="header__setting-label">Noise</p>
+					<p class="header__setting-hint">Film grain over the page</p>
+				</div>
+				<SegmentedControl
+					name="setting-noise"
+					label="Noise"
+					options={onOffOptions}
+					value={settings.noise ? 'on' : 'off'}
+					onchange={(value) => updateSetting('noise', value === 'on')}
+				/>
+			</div>
 			{#if finePointer.current}
 				<div class="header__setting">
 					<div>

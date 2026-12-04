@@ -48,6 +48,10 @@
 		};
 	});
 
+	$effect(() => {
+		document.documentElement.dataset.noise = settings.noise ? 'on' : 'off';
+	});
+
 	$effect(() => setSfxVolume(settings.volume));
 </script>
 

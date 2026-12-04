@@ -30,6 +30,10 @@ body {
 	}
 }
 
+[data-noise='off'] body::after {
+	display: none;
+}
+
 .hibbem:not(:focus):not(:active),
 .visually-hidden:not(:focus):not(:active) {
 	clip: rect(0 0 0 0);
