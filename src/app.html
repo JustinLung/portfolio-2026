@@ -11,7 +11,7 @@
 			try {
 				const theme = localStorage.getItem('portfolio:theme');
 				if (theme && /^[a-z]+$/.test(theme)) document.documentElement.dataset.theme = theme;
-				const mode = localStorage.getItem('portfolio:mode');
+				let mode = localStorage.getItem('portfolio:mode');
 				if (mode === 'system')
 					mode = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
 				if (mode === 'light' || mode === 'dark') document.documentElement.dataset.mode = mode;
