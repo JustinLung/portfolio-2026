@@ -54,6 +54,7 @@ Upstream GraphQL shapes stay behind the server boundary. Missing optional fields
 | `/contact`                             | Inquiry form (emailed via Resend) + socials                |
 | `/privacy-policy`, `/terms-of-service` | Legal pages from CMS                                       |
 | `/rss.xml`, `/sitemap.xml`, `/og/*`    | Feeds, sitemap, generated share images                     |
+| `/github.json`                         | Public repos and latest commits (GitHub API, cached)       |
 
 Nav, social, and policy links live in `src/utils/links.ts`.
 
@@ -89,6 +90,16 @@ Page loaders set `PAGE_CACHE_CONTROL` (`src/lib/server/cache.ts`) after a succes
 so a CDN serves pages without waiting on the CMS. They also carry a cache tag, and a WordPress
 webhook to `POST /api/revalidate` purges it so edits appear on the next visit (see below). Without
 the webhook, edits can take up to ~5 minutes. See ADR-009 and ADR-013 in `specs/05_project_memory/decision-log.md`.
+
+### GitHub activity
+
+The work page's "What I'm building right now" list and the command palette's GitHub commands
+(Open repo, Open latest commit) read `/github.json`. It is served by `src/lib/server/github.ts`,
+which asks the GitHub REST API for the public repos of `GITHUB_USER` and the latest commits of the
+three most recently pushed ones (the user's Events API is not used: it was nearly empty for this
+account). Results are cached for 15 minutes in memory and for 15 minutes at the CDN; if GitHub fails,
+the last good copy is served, and the strip simply doesn't render without data. Set the optional
+`GITHUB_TOKEN` to raise the limit from 60 to 5,000 requests an hour. See ADR-014.
 
 ### Data contract
 
@@ -126,6 +137,7 @@ RESEND_API_KEY=re_your_api_key
 CONTACT_TO_EMAIL=you@example.com
 CONTACT_FROM_EMAIL=contact@your-domain.com
 REVALIDATE_SECRET=long-random-string
+GITHUB_TOKEN=          # optional: higher GitHub API rate limit, no scopes needed
 ```
 
 These values are server-only (`$env/dynamic/private`). Never expose them to the client.

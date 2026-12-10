@@ -26,18 +26,18 @@ Svelte components (presentation-ready props only)
 
 ### Routes
 
-| Path                | Purpose                                                    | Data                     |
-| ------------------- | ---------------------------------------------------------- | ------------------------ |
-| `/`                 | Hero, manifesto, latest work, latest posts, personal intro | Home page, works, posts  |
-| `/work`             | Filterable work index with list/grid views                 | Works                    |
-| `/work/[slug]`      | Case study                                                 | One work                 |
-| `/write`            | Filterable writing index                                   | Posts                    |
-| `/write/[slug]`     | Post, plus related posts                                   | One post + other posts   |
-| `/about`            | Biography, experience, photo stack                         | About page + experiences |
-| `/contact`          | Inquiry form and social links                              | None (client-only)       |
-| `/privacy-policy`   | Legal page from CMS                                        | Privacy policy page      |
-| `/terms-of-service` | Legal page from CMS                                        | Terms of service page    |
-| `/styleguide`       | Internal visual reference                                  | None                     |
+| Path                | Purpose                                                            | Data                     |
+| ------------------- | ------------------------------------------------------------------ | ------------------------ |
+| `/`                 | Hero, manifesto, latest work, latest posts, personal intro         | Home page, works, posts  |
+| `/work`             | Filterable work index with list/grid views                         | Works                    |
+| `/work/[slug]`      | Case study                                                         | One work                 |
+| `/write`            | Filterable writing index                                           | Posts                    |
+| `/write/[slug]`     | Post, plus related posts                                           | One post + other posts   |
+| `/about`            | Biography, experience, photo stack                                 | About page + experiences |
+| `/contact`          | Inquiry form and social links                                      | None (server action)     |
+| `/privacy-policy`   | Legal page from CMS                                                | Privacy policy page      |
+| `/terms-of-service` | Legal page from CMS                                                | Terms of service page    |
+| `/github.json`      | Public repos and latest commits for the work page list and palette | GitHub REST API          |
 
 Unknown public slugs return `404`. CMS or mapping failures return `5xx`. Use SvelteKit file-based routing and `resolve()` from `$app/paths` for internal route links.
 
@@ -73,6 +73,15 @@ Nav, social, and policy links live in `src/utils/links.ts`.
 | About       | `GetAboutPage`     | `toAboutPage()`      | `AboutPage`      |
 | Legal pages | page queries       | none today           | CMS page fields  |
 
+### GitHub data
+
+A second, optional data source. `src/lib/server/github.ts` fetches the public repos of the portfolio
+owner and the latest commits of the three most recently pushed ones, and `src/utils/github.ts`
+(pure functions, `toRepos` and `toCommits`) maps them into `GithubRepo` and `GithubCommit`. The
+`/github.json` endpoint serves them cached; browsers load it through `src/lib/github.svelte.ts`,
+shared by the work page list and the command palette. It is kept out of page loaders on purpose so a
+GitHub outage or rate limit can never slow down or break a page. See ADR-014.
+
 Legal pages currently pass CMS title/content through without a dedicated application type. New content types should follow the work/post mapper pattern rather than expanding that exception.
 
 ## Data-state contract
@@ -96,8 +105,9 @@ boundary and make absence intentional in component props.
 - Keep `WORDPRESS_GRAPHQL_URL` server-only (`$env/dynamic/private`).
 - Treat `{@html}` as trusted-CMS rendering. Any future user-authored or third-party HTML must be
   sanitized before rendering.
-- The contact form must not collect or store messages on this origin; it opens the visitor's mail
-  client via `mailto:`.
+- The contact form validates on the server and emails through Resend; it does not store messages on
+  this origin (see ADR-008).
+- Public GitHub data is fetched on the server, so `GITHUB_TOKEN` (optional) stays private.
 - Use SvelteKit errors with meaningful status codes: `404` for absent public resources and `5xx`
   for upstream or mapping failures.
 

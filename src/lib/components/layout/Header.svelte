@@ -167,8 +167,10 @@
 					aria-label={link.label}
 					data-uisfx-hover="hover"
 					data-uisfx="forward"
-					onclick={() => (sheetOpen = false)}>{link.label}</a
+					onclick={() => (sheetOpen = false)}
 				>
+					{link.label}
+				</a>
 			</li>
 		{/each}
 	</ul>
@@ -255,8 +257,10 @@
 				data-uisfx-hover="hover"
 				data-uisfx="forward"
 				onclick={() => selectTab(id)}
-				onkeydown={handleTabKeydown}>{label}</button
+				onkeydown={handleTabKeydown}
 			>
+				{label}
+			</button>
 		{/each}
 	</div>
 
@@ -280,8 +284,10 @@
 								rel="noopener noreferrer"
 								class="link"
 								data-uisfx-hover="hover"
-								data-uisfx="forward">{link.label}</a
+								data-uisfx="forward"
 							>
+								{link.label}
+							</a>
 						</li>
 					{/each}
 				</ul>

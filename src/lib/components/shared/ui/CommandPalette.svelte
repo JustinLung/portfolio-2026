@@ -11,6 +11,7 @@
 	import { modeState, modes, setMode, setTheme, themes, themeState } from '$lib/theme.svelte';
 	import { CONTACT_EMAIL, CV_URL, links, policyLinks, RSS_URL } from '../../../../utils/links';
 	import { trackEvent } from '$lib/analytics';
+	import { githubState, loadGithub } from '$lib/github.svelte';
 	import { showToast } from '$lib/toast.svelte';
 	import type { Command, SearchEntry, SearchIndex } from '../../../../utils/types';
 
@@ -36,10 +37,10 @@
 	};
 
 	/** Group order in the list. */
-	const groups = ['Pages', 'Actions', 'Projects', 'Writing', 'Themes', 'Sound'];
+	const groups = ['Pages', 'Actions', 'Projects', 'Writing', 'GitHub', 'Themes', 'Sound'];
 
 	/** Groups that can be long show only the latest few until the visitor searches. */
-	const idleLimits: Record<string, number> = { Projects: 5, Writing: 5 };
+	const idleLimits: Record<string, number> = { Projects: 5, Writing: 5, GitHub: 6 };
 
 	let dialog: HTMLDialogElement;
 	let input: HTMLInputElement;
@@ -172,6 +173,42 @@
 			}
 		];
 
+		const openExternal = (url: string) => window.open(url, '_blank', 'noopener');
+		const github = githubState.data;
+
+		const githubCommands: Command[] = github
+			? [
+					...github.commits.slice(0, 1).map<Command>((commit) => ({
+						id: 'github-latest-commit',
+						group: 'GitHub',
+						label: 'Open latest commit',
+						hint: `${commit.repo}: ${commit.message}`,
+						keywords:
+							`github git commit latest newest recent push change ${commit.repo} ${commit.message}`.toLowerCase(),
+						run: () => {
+							openExternal(commit.url);
+							playSfx('forward');
+
+							return `Opened the latest commit in ${commit.repo} in a new tab`;
+						}
+					})),
+					...github.repos.map<Command>((repo) => ({
+						id: `github-repo-${repo.name}`,
+						group: 'GitHub',
+						label: `Open repo: ${repo.name}`,
+						hint: repo.language ?? 'GitHub',
+						keywords:
+							`github git repo repository code source ${repo.language ?? ''} ${repo.description ?? ''}`.toLowerCase(),
+						run: () => {
+							openExternal(repo.url);
+							playSfx('forward');
+
+							return `Opened ${repo.name} on GitHub in a new tab`;
+						}
+					}))
+				]
+			: [];
+
 		const content = (
 			group: string,
 			entries: SearchEntry[],
@@ -195,6 +232,7 @@
 			...actions,
 			...content('Projects', searchIndex?.works ?? [], 'Project', '/work/[slug]'),
 			...content('Writing', searchIndex?.posts ?? [], 'Post', '/write/[slug]'),
+			...githubCommands,
 			...modeCommands,
 			...themeCommands,
 			sound
@@ -367,7 +405,10 @@
 		input.focus();
 		playSfx('open');
 		trackEvent('Palette opened');
-		untrack(() => void loadSearchIndex());
+		untrack(() => {
+			void loadSearchIndex();
+			void loadGithub();
+		});
 
 		const unlock = lockScroll();
 

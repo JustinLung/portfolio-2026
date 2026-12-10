@@ -3,7 +3,7 @@ title: Command palette
 status: Implemented, pending manual verification
 owner: ''
 created: 2026-11-01
-updated: 2026-11-01
+updated: 2026-12-10
 ---
 
 # Command palette
@@ -70,6 +70,15 @@ leaving the keyboard. It is also a visible demonstration of the site's accessibi
 - Each shows its outcome as a toast. If the clipboard is blocked, the toast says so and shows the
   address so it can still be typed.
 - Their addresses live in `src/utils/links.ts`, shared with the contact page and the CV button.
+
+### GitHub
+
+- A **GitHub** group, after Writing, lists **Open latest commit** (hint: the repo and message) and
+  **Open repo: name** for each public, non-fork, non-archived repo (hint: its language).
+  Idle, only the commit and the five most recently pushed repos show; searching finds any repo,
+  including by language or description. Each opens in a new tab (`noopener`) and shows a toast.
+- The data comes from `/github.json`, fetched when the palette first opens. If it fails, the group
+  is absent and everything else works. Full behavior: `2026-12-10-github-activity.md`.
 
 ## States
 

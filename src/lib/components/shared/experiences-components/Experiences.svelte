@@ -23,8 +23,10 @@
 		target="_blank"
 		rel="noopener noreferrer"
 		data-uisfx-hover="hover"
-		data-uisfx="forward">My full work history</a
+		data-uisfx="forward"
 	>
+		My full work history
+	</a>
 	<!-- eslint-enable svelte/no-navigation-without-resolve -->
 </section>
 
