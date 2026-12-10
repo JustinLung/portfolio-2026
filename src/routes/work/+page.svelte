@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { readReducedMotion } from '$lib/settings.svelte';
 	import gsap from 'gsap';
+	import GithubActivity from '$lib/components/shared/misc/GithubActivity.svelte';
 	import Seo from '$lib/components/shared/misc/Seo.svelte';
 	import WorkList from '$lib/components/shared/work-components/WorkList.svelte';
 	import { appReady } from '$lib/stores/app-ready.svelte';
@@ -90,6 +91,7 @@
 	{:else}
 		<p class="work-page__empty">No works found</p>
 	{/if}
+	<GithubActivity />
 </section>
 
 <style>

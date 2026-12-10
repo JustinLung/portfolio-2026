@@ -147,3 +147,28 @@ export type SearchIndex = {
 	works: SearchEntry[];
 	posts: SearchEntry[];
 };
+
+/** A public GitHub repository, trimmed to what the site shows. */
+export type GithubRepo = {
+	name: string;
+	url: string;
+	description?: string;
+	language?: string;
+	/** ISO time of the latest push. */
+	pushedAt: string;
+};
+
+export type GithubCommit = {
+	repo: string;
+	sha: string;
+	/** First line of the commit message. */
+	message: string;
+	url: string;
+	/** ISO commit time. */
+	date: string;
+};
+
+export type GithubData = {
+	repos: GithubRepo[];
+	commits: GithubCommit[];
+};

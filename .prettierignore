@@ -7,3 +7,6 @@ bun.lockb
 
 # Miscellaneous
 /static/
+
+# Other tools keep git worktrees here
+/.kilo/

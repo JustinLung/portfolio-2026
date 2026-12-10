@@ -382,3 +382,44 @@ invalidates so the next request renders fresh instead of serving one more stale 
 Invalidate instead of delete (rejected: the first visit after an edit still sees the old page).
 Prerendering with rebuilds on webhook (rejected: deploy plumbing, see ADR-009). A shorter
 `s-maxage` (rejected: still not immediate and more CMS load).
+
+## ADR-014: GitHub activity is fetched in the browser from a cached endpoint
+
+- **Date:** 2026-12-10
+- **Status:** Accepted
+- **Related spec:** `specs/features/2026-12-10-github-activity.md`
+
+### Context
+
+The site should show recent GitHub work and let visitors open repos from the command palette.
+Checked against the real account: the public Events API returned one event (a fork) in 90 days even
+though repos were pushed to this month, and commit search by author missed recent commits because
+they are authored with a work email that isn't linked to the GitHub account. The unauthenticated API
+allows 60 requests an hour per IP, which shared serverless IPs can exhaust.
+
+### Decision
+
+- Use the repo list (`/users/{user}/repos`, 1 request) plus the commits of the three most recently
+  pushed repos (3 requests). Drop merge commits.
+- Serve the result from `/github.json`, cached 15 minutes in memory per instance and at the CDN, with
+  the last good copy on failure. An optional server-only `GITHUB_TOKEN` raises the rate limit.
+- Fetch it in the browser (the work page list on mount, the palette on first open), not in page loaders.
+- Show the commits on the work (projects) page, styled as rows like the work list, not on the home
+  page: they are about the work, and the home page is kept for curated content. A different GitHub
+  idea for the home page is still open.
+- Keep it separate from `/search-index.json` so CMS and GitHub failures are independent.
+
+### Consequences
+
+- Pages stay fast and cacheable and never fail because of GitHub; the strip appears a moment after
+  load and is absent when GitHub is down or there are no commits.
+- The strip's text is not in the server-rendered HTML, which is fine: it has no SEO value.
+- Only repos and commits that are public on this account show. Private work does not.
+- Activity can look stale if pushes stop; times are shown as "3 days ago", not hidden.
+
+### Alternatives considered
+
+The Events API (rejected: nearly empty for this account and delayed by design). Commit search
+(rejected: author attribution). Fetching in `+page.server.ts` (rejected: adds GitHub latency and
+failure modes to every cached page). Folding it into the search index (rejected: couples two
+independent failures, as the user suggested, but it needs different caching).

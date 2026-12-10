@@ -20,9 +20,9 @@
 	>
 		<span class="experience-item__title">{item.title}</span>
 		<span class="experience-item__role">{item.role}</span>
-		<span class="experience-item__year"
-			>{item.startYear} - {#if item.currentYear}current{:else}{item.endYear}{/if}</span
-		>
+		<span class="experience-item__year">
+			{item.startYear} - {#if item.currentYear}current{:else}{item.endYear}{/if}
+		</span>
 		<span class="experience-item__external" aria-hidden="true">↗</span>
 		<span class="visually-hidden">(opens in a new tab)</span>
 	</a>
