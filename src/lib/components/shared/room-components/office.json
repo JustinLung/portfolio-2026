@@ -1,0 +1,215 @@
+{
+	"_readme": "Everything editable about the office. Floor pieces use x/z in metres from the room's centre and rotation in degrees. Wall pieces sit on a wall ('back', 'left', 'right' or 'front'): u is how far along it from the middle (to the right as seen from inside), y is the height of the piece's anchor. In text, {phase} is replaced by the current sky name.",
+
+	"copy": {
+		"eyebrow": "The office",
+		"title": "Come in, have a look around",
+		"lede": "This is roughly where I work. Drag to spin the room around, click things to open or switch them on, and open the door to see who turns up.",
+		"loading": "Loading the office…",
+		"description": "A small 3D model of the office: a white desk by the window with two monitors, a grey ergonomic chair, a white chest of drawers with a TV above it, a white door, a low chest of drawers, a Kallax shelf unit, a tall wardrobe, a tall floor lamp next to the desk, a small round ceiling light with its switch by the door, a rug, a poster above the monitors, a framed print, a radiator, and a shelf of shoe boxes.",
+		"tooltipListLabel": "What is in the office",
+		"buttons": {
+			"lamp": "Floor lamp",
+			"ceiling": "Ceiling light",
+			"tv": "TV",
+			"console": "Console",
+			"openAll": "Open everything",
+			"closeAll": "Close everything",
+			"sky": "Sky: {phase}",
+			"resetView": "Reset view",
+			"knockNote": "Someone is knocking at the door",
+			"zoomIn": "Zoom in",
+			"zoomOut": "Zoom out",
+			"fullscreen": "Full screen",
+			"exitFullscreen": "Exit full screen"
+		},
+		"announce": {
+			"lampOn": "Floor lamp on.",
+			"lampOff": "Floor lamp off.",
+			"ceilingOn": "Ceiling light on.",
+			"ceilingOff": "Ceiling light off.",
+			"tvOn": "TV on. Now playing Attack on Titan.",
+			"tvOff": "TV off.",
+			"consoleOn": "Console on. Both monitors switched to its menu.",
+			"consoleOff": "Console off.",
+			"opened": "{name} opened.",
+			"closed": "{name} closed.",
+			"allOpened": "Everything opened.",
+			"allClosed": "Everything closed.",
+			"chair": "The chair spun round.",
+			"knock": "Someone is knocking at the door.",
+			"fullscreen": "Full screen on. Press Escape to exit.",
+			"exitFullscreen": "Full screen off.",
+			"leave": "He got up from the desk and left.",
+			"sky": "Window set to {phase}.",
+			"viewReset": "View reset."
+		}
+	},
+
+	"tooltips": {
+		"desk": {
+			"title": "Desk",
+			"text": "Where most of the work happens, right by the window."
+		},
+		"chair": {
+			"title": "Chair",
+			"text": "Click to give it a spin, even with me in it. An ergonomic chair, because my back deserves it."
+		},
+		"dresser": {
+			"title": "Drawers",
+			"text": "Click a drawer to open it. The TV sits above."
+		},
+		"wardrobe": {
+			"title": "Wardrobe",
+			"text": "Click a door to open it. Tall, white and fuller than it looks."
+		},
+		"rug": {
+			"title": "Rug",
+			"text": "Ties the room together."
+		},
+		"kallax": {
+			"title": "Kallax",
+			"text": "One column of four cubes for the things that need a home."
+		},
+		"lowdrawer": {
+			"title": "Low drawers",
+			"text": "Click a drawer to open it. Handy as a side table."
+		},
+		"window": {
+			"title": "Window",
+			"text": "Follows the time of day where you are: moonlight at night, bright sun at noon."
+		},
+		"shelf": {
+			"title": "Shoe shelf",
+			"text": "Sneakers on display, with the spare boxes underneath."
+		},
+		"tv": {
+			"title": "TV",
+			"text": "Click to turn it on. Attack on Titan is playing."
+		},
+		"painting": {
+			"title": "Print",
+			"text": "A framed print to keep the wall from being boring."
+		},
+		"radiator": {
+			"title": "Radiator",
+			"text": "Essential in an Amsterdam winter."
+		},
+		"visitor": {
+			"title": "Me",
+			"text": "Click to send me off for a coffee. I will be back; someone always knocks."
+		},
+		"console": {
+			"title": "Console",
+			"text": "Click to switch it on. Both monitors on the desk jump to its menu. It comes on by itself when I sit down."
+		},
+		"lamp": {
+			"title": "Floor lamp",
+			"text": "Click to switch it on or off. A tall lamp that stands next to the desk."
+		},
+		"ceilinglight": {
+			"title": "Ceiling light",
+			"text": "Click to switch it on or off. Small, round and right in the middle of the ceiling."
+		},
+		"lightswitch": {
+			"title": "Light switch",
+			"text": "Click to flick the ceiling light on or off, like on the way in."
+		},
+		"poster": {
+			"title": "Poster",
+			"text": "Je t'aime Supreme, pinned above the monitors."
+		},
+		"curtains": {
+			"title": "Curtains",
+			"text": "Click to draw them shut, or back open."
+		},
+		"door": {
+			"title": "Door",
+			"text": "Click to open it. The way in; knock first. Someone is waiting outside, and walks in a few seconds after you open it."
+		}
+	},
+
+	"console": {
+		"name": "Console",
+		"prompt": "Press start",
+		"games": ["Racing", "Adventure", "Football", "Shooter", "Platformer"]
+	},
+
+	"poster": {
+		"_note": "Leave image empty to show the drawn poster, or put a file in the static folder and set a path like /office/poster.jpg.",
+		"image": ""
+	},
+
+	"tv": {
+		"title": "ATTACK ON TITAN",
+		"subtitle": "進撃の巨人",
+		"channel": "CH 04"
+	},
+
+	"layout": {
+		"floor": {
+			"desk": { "x": 1.65, "z": -1.15, "rotation": 270 },
+			"chair": { "x": 1.4, "z": -1.3, "rotation": 90 },
+			"dresser": { "x": -1, "z": 2.26, "rotation": 180 },
+			"wardrobe": { "x": -1.75, "z": -1.15, "rotation": 90 },
+			"rug": { "x": -0.1, "z": 0.55, "rotation": 0 },
+			"kallax": { "x": -1.805, "z": 0.5, "rotation": 90 },
+			"lowdrawer": { "x": 1.775, "z": -0.05, "rotation": 270 },
+			"floorlamp": { "x": 1.8, "z": -2.1, "rotation": 0 },
+			"ceilinglight": { "x": 0, "z": 0.1, "rotation": 0 }
+		},
+		"wall": {
+			"window": { "wall": "back", "u": 0.75, "y": 1.675 },
+			"shelf": { "wall": "right", "u": 0.6, "y": 1.8 },
+			"tv": { "wall": "front", "u": 0.4, "y": 1.55 },
+			"painting": { "wall": "left", "u": 0.25, "y": 1.8 },
+			"radiator": { "wall": "back", "u": -1.1, "y": 0.4 },
+			"door": { "wall": "front", "u": -0.95, "y": 1.025 },
+			"poster": { "wall": "right", "u": -1.25, "y": 1.8 },
+			"lightswitch": { "wall": "front", "u": -0.36, "y": 1.0 }
+		}
+	},
+
+	"schedule": {
+		"_note": "Hours of the visitor's local clock (0-23). A period that wraps midnight has from > to. Anything else is daylight.",
+		"moon": { "from": 20, "to": 6 },
+		"noon": { "from": 11, "to": 15 }
+	},
+
+	"lighting": {
+		"_note": "Per sky: light colours, where the sun/moon shines from, intensities with the floor lamp off and on, and whether the lamp starts on.",
+		"day": {
+			"hemisphereColor": "#d6deef",
+			"groundColor": "#a89a86",
+			"sunColor": "#fff0d8",
+			"sunPosition": [-2.8, 5.2, 3.6],
+			"lampOff": { "hemisphere": 1.0, "sun": 1.7 },
+			"lampOn": { "hemisphere": 0.6, "sun": 0.95 },
+			"lampDefault": true
+		},
+		"noon": {
+			"hemisphereColor": "#e6efff",
+			"groundColor": "#b8ab98",
+			"sunColor": "#fffaf0",
+			"sunPosition": [0.6, 7, 1.4],
+			"lampOff": { "hemisphere": 1.2, "sun": 2.3 },
+			"lampOn": { "hemisphere": 1.1, "sun": 2.1 },
+			"lampDefault": false
+		},
+		"moon": {
+			"hemisphereColor": "#6f86c4",
+			"groundColor": "#3a3f55",
+			"sunColor": "#a9bcff",
+			"sunPosition": [1.6, 4.2, -3.6],
+			"lampOff": { "hemisphere": 0.5, "sun": 0.55 },
+			"lampOn": { "hemisphere": 0.3, "sun": 0.4 },
+			"lampDefault": true
+		}
+	},
+
+	"phaseLabels": {
+		"day": "daylight",
+		"noon": "noon",
+		"moon": "moonlight"
+	}
+}

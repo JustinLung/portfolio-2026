@@ -82,6 +82,50 @@ export async function playSfxIfUnlocked(cue: CueName, options?: PlayOptions): Pr
 	playSfx(cue, options);
 }
 
+/**
+ * One soft knuckle on a wooden door: a short low thump with a dull click on top. Made with the Web
+ * Audio API because the interface sound pack has no such cue. Silent when sound is off or the
+ * browser has not allowed audio yet (it never forces an unlock).
+ */
+export function playKnock(volume = 0.3): void {
+	const audio = context;
+
+	if (!audio || !sfxState.enabled || audio.state !== 'running') return;
+
+	const start = audio.currentTime;
+	const pitch = 150 + Math.random() * 25;
+
+	const body = audio.createOscillator();
+	const bodyGain = audio.createGain();
+
+	body.type = 'sine';
+	body.frequency.setValueAtTime(pitch, start);
+	body.frequency.exponentialRampToValueAtTime(pitch * 0.5, start + 0.09);
+	bodyGain.gain.setValueAtTime(0.0001, start);
+	bodyGain.gain.exponentialRampToValueAtTime(volume, start + 0.004);
+	bodyGain.gain.exponentialRampToValueAtTime(0.0001, start + 0.14);
+	body.connect(bodyGain).connect(audio.destination);
+	body.start(start);
+	body.stop(start + 0.16);
+
+	const length = Math.floor(audio.sampleRate * 0.03);
+	const buffer = audio.createBuffer(1, length, audio.sampleRate);
+	const data = buffer.getChannelData(0);
+
+	for (let i = 0; i < length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / length);
+
+	const click = audio.createBufferSource();
+	const filter = audio.createBiquadFilter();
+	const clickGain = audio.createGain();
+
+	click.buffer = buffer;
+	filter.type = 'lowpass';
+	filter.frequency.value = 700;
+	clickGain.gain.value = volume * 0.9;
+	click.connect(filter).connect(clickGain).connect(audio.destination);
+	click.start(start);
+}
+
 /** Reactive mirror of the player's preference, shared by every sound toggle. */
 export const sfxState = $state({ enabled: true });
 

@@ -159,6 +159,26 @@
 				}
 			},
 			{
+				id: 'action-office',
+				group: 'Actions',
+				label: 'Visit the office',
+				hint: 'About page',
+				keywords: 'office room desk furniture 3d interactive lamp',
+				run: () => {
+					playSfx('forward');
+
+					const office = document.getElementById('office');
+
+					// Already on the About page: scroll to it. Otherwise open the page at the section.
+					if (page.url.pathname === '/about' && office) {
+						office.scrollIntoView({ behavior: readReducedMotion() ? 'auto' : 'smooth' });
+					} else {
+						// eslint-disable-next-line svelte/no-navigation-without-resolve -- the path is resolved; resolve() just has no way to add a hash.
+						void goto(`${resolve('/about')}#office`);
+					}
+				}
+			},
+			{
 				id: 'action-rss',
 				group: 'Actions',
 				label: 'Open RSS feed',

@@ -2,6 +2,7 @@
 	import CardStack from '$lib/components/shared/ui/CardStack.svelte';
 	import About from '$lib/components/shared/misc/About.svelte';
 	import Experiences from '$lib/components/shared/experiences-components/Experiences.svelte';
+	import Office from '$lib/components/shared/room-components/Office.svelte';
 	import JsonLd from '$lib/components/shared/misc/JsonLd.svelte';
 	import Seo from '$lib/components/shared/misc/Seo.svelte';
 	import { personJsonLd } from '../../utils/structured-data';
@@ -23,6 +24,7 @@
 	alt={data.page.imageAlt}
 	imageMeta={data.page.imageMeta}
 />
+<Office />
 <Experiences items={data.experiences} />
 {#if data.page.cardImages.length}
 	<CardStack title="My life through a lens" cardImages={data.page.cardImages} />
